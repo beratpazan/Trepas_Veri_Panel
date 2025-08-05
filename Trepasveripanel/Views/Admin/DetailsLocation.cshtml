@@ -1,0 +1,25 @@
+﻿@model Trepasveripanel.Models.Location
+
+@{
+    ViewData["Title"] = "Konum Detayları";
+}
+
+<div class="container mx-auto p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold text-indigo-700 mb-6">Konum Detayları</h1>
+
+    <div class="space-y-4 mb-8">
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Konum Adı:</label>
+            <p class="mt-1 text-lg font-bold text-gray-900">@Html.DisplayFor(model => model.LocationName)</p>
+        </div>
+    </div>
+
+    <div class="flex space-x-4">
+        <a asp-action="EditLocation" asp-route-id="@Model?.LocationId" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+            <i class="fas fa-edit mr-2"></i>Düzenle
+        </a>
+        <a asp-action="Locations" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+            <i class="fas fa-arrow-alt-circle-left mr-2"></i>Listeye Geri Dön
+        </a>
+    </div>
+</div>

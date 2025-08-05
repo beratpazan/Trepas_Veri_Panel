@@ -1,0 +1,58 @@
+﻿@model Trepasveripanel.Models.Personel
+
+@{
+    ViewData["Title"] = "Personel Detayları: " + Model.Name;
+}
+
+<div class="container mx-auto p-4 md:p-8">
+    <div class="bg-white rounded-lg shadow-xl overflow-hidden md:flex">
+        <div class="md:w-1/3 bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-6 md:p-8 flex flex-col items-center justify-center text-center">
+            <div class="relative w-32 h-32 md:w-40 md:h-40 mb-4">
+                <img src="https://via.placeholder.com/150/808080/FFFFFF?text=TREPAS" alt="Personel Resmi" class="rounded-full border-4 border-white shadow-lg object-cover w-full h-full" />
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-2">@Model.Name</h1>
+            <p class="text-indigo-100 text-lg mb-1">Dahili No: <span class="font-semibold">@Model.Extension</span></p>
+            @if (Model.Department != null)
+            {
+                <p class="text-indigo-100 text-lg">Departman: <span class="font-semibold">@Model.Department.DepartmentName</span></p>
+            }
+        </div>
+
+        <div class="md:w-2/3 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-3">Detaylı Bilgiler</h2>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-gray-700">
+                <div class="col-span-1">
+                    <dt class="font-semibold text-gray-600">Personel Adı:</dt>
+                    <dd class="text-lg">@Model.Name</dd>
+                </div>
+                <div class="col-span-1">
+                    <dt class="font-semibold text-gray-600">Dahili No:</dt>
+                    <dd class="text-lg">@Model.Extension</dd>
+                </div>
+                @if (Model.Department != null)
+                {
+                    <div class="col-span-1">
+                        <dt class="font-semibold text-gray-600">Departman:</dt>
+                        <dd class="text-lg">@Model.Department.DepartmentName</dd>
+                    </div>
+                }
+                @if (Model.Location != null)
+                {
+                    <div class="col-span-1">
+                        <dt class="font-semibold text-gray-600">Konum:</dt>
+                        <dd class="text-lg">@Model.Location.LocationName</dd>
+                    </div>
+                    <div class="col-span-full">
+                        <dt class="font-semibold text-gray-600">Adres:</dt>
+                        <dd class="text-lg">@Model.Location.Address</dd>
+                    </div>
+                }
+            </dl>
+            <div class="mt-8 flex justify-end">
+                <a asp-action="Index" asp-controller="Home" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow-md transition duration-200">
+                    <i class="fas fa-arrow-left mr-2"></i> Rehbere Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@model Trepasveripanel.Models.AdminDashboardViewModel 
+
+@{
+    ViewData["Title"] = "Gösterge Paneli";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Yönetici Paneli Genel Bakış</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-indigo-700">Personel Yönetimi</h2>
+            <i class="fas fa-users text-3xl text-indigo-500"></i>
+        </div>
+        <p class="text-gray-700 mb-4">Mevcut personel bilgilerini görüntüleyin, yeni personel ekleyin veya var olanları düzenleyin.</p>
+        <a asp-controller="Admin" asp-action="Personel" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors duration-200 text-sm">Personel Listesi</a>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-blue-700">Departman Yönetimi</h2>
+            <i class="fas fa-building text-3xl text-blue-500"></i>
+        </div>
+        <p class="text-gray-700 mb-4">Şirketinizdeki departmanları ekleyin, düzenleyin veya silin.</p>
+        <a asp-controller="Admin" asp-action="Departments" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors duration-200 text-sm">Departman Listesi</a>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-green-700">Konum Yönetimi</h2>
+            <i class="fas fa-map-marker-alt text-3xl text-green-500"></i>
+        </div>
+        <p class="text-gray-700 mb-4">Şirketinizin fiziksel konumlarını (ofisler, şubeler) yönetin.</p>
+        <a asp-controller="Admin" asp-action="Locations" class="inline-block bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors duration-200 text-sm">Konum Listesi</a>
+    </div>
+</div>
+
+<section class="mt-10 bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Genel İstatistikler</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <div class="p-4 bg-purple-100 rounded-lg shadow">
+            <p class="text-4xl font-bold text-purple-700">@Model.TotalPeople</p> 
+            <p class="text-gray-600">Toplam Personel</p>
+        </div>
+        <div class="p-4 bg-yellow-100 rounded-lg shadow">
+            <p class="text-4xl font-bold text-yellow-700">@Model.TotalDepartments</p> 
+            <p class="text-gray-600">Toplam Departman</p>
+        </div>
+        <div class="p-4 bg-teal-100 rounded-lg shadow">
+            <p class="text-4xl font-bold text-teal-700">@Model.TotalLocations</p> 
+            <p class="text-gray-600">Toplam Konum</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Trepasveripanel.Models.Personel>
+
+@{
+    ViewData["Title"] = "Dahili Rehber"; 
+}
+
+<div class="text-center bg-white p-6 rounded-lg shadow-md mb-8">
+    <h1 class="text-3xl font-bold text-indigo-700 mb-4">Personel Rehberi</h1>
+    <p class="text-gray-600 mb-6">Aradığınız personeli bulmak için aşağıdaki arama kutusunu kullanın.</p>
+
+    <div class="relative max-w-md mx-auto">
+        <input type="text" id="searchInput"
+               class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 shadow-sm pl-10"
+               placeholder="Personel adı, departman veya dahili no ile ara..." />
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="fas fa-search text-gray-400"></i>
+        </div>
+    </div>
+</div>
+
+@* Arama sonuçları için dinamik alan *@
+<div id="searchResults" class="mt-8">
+    @* Başlangıçta tüm personelleri göstermek için Partial View'ı doğrudan çağırın *@
+    @await Html.PartialAsync("_SearchResults", Model)
+</div>
+
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#searchInput').on('keyup', function () {
+                var searchTerm = $(this).val();
+
+                if (searchTerm.length > 0) { 
+                    $.ajax({
+                        url: '@Url.Action("Search", "Home")', 
+                        type: 'GET',
+                        data: { searchTerm: searchTerm },
+                        success: function (data) {
+                            $('#searchResults').html(data);
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Arama hatası: " + error);
+                            $('#searchResults').html('<div class="text-red-500 text-center">Arama sırasında bir hata oluştu. Lütfen tekrar deneyin.</div>');
+                        }
+                    });
+                } else { // Arama terimi boşsa
+                    $('#searchResults').empty(); // Arama sonuçları div'ini tamamen boşalt
+                }
+            });
+        });
+    </script>
+}

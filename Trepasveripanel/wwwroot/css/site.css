@@ -1,0 +1,323 @@
+/*
+ * site.css - Custom styles for Trepasveripanel
+ *
+ * This file contains global styles, font definitions, and overrides
+ * for common components to align with the chosen design language.
+ * Most component styling should ideally be handled by Tailwind CSS utility classes
+ * directly in the HTML.
+ */
+
+/* === Base HTML Resets & Global Styles === */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    /* Font Tanýmlarý */
+    font-family: 'Roboto', sans-serif; /* Gövde metni için ana font */
+    line-height: 1.6; /* Daha iyi okunabilirlik için satýr yüksekliði */
+    -webkit-font-smoothing: antialiased; /* Fontlarýn daha pürüzsüz görünmesini saðlar */
+    -moz-osx-font-smoothing: grayscale; /* Fontlarýn daha pürüzsüz görünmesini saðlar */
+    /* Renk Paleti Entegrasyonu */
+    background-color: #f8f9fa; /* Açýk gri/beyaz tonu - Genel arka plan */
+    color: #343a40; /* Koyu gri - Genel metin rengi */
+    margin: 0; /* Tarayýcý varsayýlan kenar boþluklarýný kaldýrýr */
+}
+
+/* === Font ve Renk Hiyerarþisi === */
+
+/* Baþlýklar */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif; /* Baþlýklar için vurgu fontu */
+    color: #2c3e50; /* Koyu Lacivert - Ana rengimiz */
+    margin-top: 1.5rem; /* Baþlýklar arasý boþluk */
+    margin-bottom: 1rem;
+    font-weight: 700; /* Kalýn baþlýklar */
+}
+
+/* Linkler */
+a {
+    color: #2c3e50; /* Koyu Lacivert - Link rengi */
+    text-decoration: none; /* Alt çizgiyi kaldýr */
+    transition: color 0.3s ease; /* Hover efekti için geçiþ */
+}
+
+    a:hover {
+        color: #ffffff; /* Açýk Turkuaz - Hover rengi */
+        
+    }
+
+/* === Buton Stilleri === */
+/* Bu stiller, Tailwind CSS utility class'larý ile birlikte veya onlarý override etmek için kullanýlabilir. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem; /* Hafif artýrýlmýþ dolgu */
+    font-size: 0.95rem; /* text-base'e yakýn */
+    font-weight: 600; /* font-semibold */
+    border-radius: 0.375rem; /* rounded-lg */
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.1s ease; /* Geçiþ efektleri */
+    cursor: pointer;
+    text-decoration: none; /* Anchor tag olarak kullanýldýðýnda alt çizgiyi kaldýrýr */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+}
+
+    .btn:active {
+        transform: translateY(1px); /* Týklandýðýnda hafif aþaðý kaydýrma efekti */
+    }
+
+/* Ana (Primary) Buton */
+.btn-primary {
+    background-color: #2c3e50; /* Koyu Lacivert */
+    color: #ffffff;
+    border: 1px solid #2c3e50;
+}
+
+    .btn-primary:hover {
+        background-color: #fffffff; /* Açýk Turkuaz - Vurgu rengi */
+        border-color: #63d4e0;
+        color: #2c3e50; /* Hover'da metin rengini koyu laciverte çevir */
+    }
+
+/* Baþarý (Success) Butonu - Ekleme/Kaydetme */
+.btn-success {
+    background-color: #28a745; /* Daha geleneksel yeþil */
+    color: #ffffff;
+    border: 1px solid #28a745;
+}
+
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+/* Tehlike (Danger) Butonu - Silme */
+.btn-danger {
+    background-color: #dc3545; /* Daha geleneksel kýrmýzý */
+    color: #ffffff;
+    border: 1px solid #dc3545;
+}
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+
+/* Bilgi (Info) Butonu - Detaylar/Bilgi */
+.btn-info {
+    background-color: #63d4e0; /* Açýk Turkuaz - Vurgu rengi olarak kullanabiliriz */
+    color: #2c3e50; /* Koyu Lacivert metin */
+    border: 1px solid #63d4e0;
+}
+
+    .btn-info:hover {
+        background-color: #4dc2ce; /* Biraz daha koyu turkuaz */
+        border-color: #4dc2ce;
+    }
+
+/* Uyarý (Warning) Butonu - Düzenle/Dikkat */
+.btn-warning {
+    background-color: #ffc107; /* Daha geleneksel sarý */
+    color: #212529; /* Koyu metin */
+    border: 1px solid #ffc107;
+}
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+
+/* Ýkincil (Secondary) Buton - Vazgeç/Geri */
+.btn-secondary {
+    background-color: #6c757d; /* Orta gri */
+    color: #ffffff;
+    border: 1px solid #6c757d;
+}
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+    }
+
+
+/* === Tablo Stilleri === */
+.table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    color: #343a40;
+    border-collapse: collapse; /* Kenarlýklarýn birleþmesini saðlar */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Tabloya hafif bir gölge */
+    border-radius: 0.5rem; /* Hafif yuvarlatýlmýþ köþeler */
+    overflow: hidden; /* Köþe yuvarlamasý için içeriði keser */
+}
+
+    .table th,
+    .table td {
+        padding: 1rem 1.25rem; /* Hücre iç dolgusu */
+        vertical-align: middle; /* Metinleri dikeyde ortalar */
+        border-top: 1px solid #e9ecef; /* Çok açýk gri üst kenarlýk */
+    }
+
+    .table thead th {
+        vertical-align: bottom;
+        background-color: #e0f2f7; /* Açýk Turkuazýn çok açýk bir tonu - Baþlýk arka planý */
+        color: #2c3e50; /* Koyu Lacivert - Baþlýk metni */
+        border-bottom: 2px solid #dee2e6; /* Baþlýk alt kenarlýðý */
+        font-weight: 700; /* Kalýn baþlýk metni */
+        text-align: left; /* Metni sola hizala */
+    }
+
+        /* Ýlk thead th için üst sol köþeyi yuvarla */
+        .table thead th:first-child {
+            border-top-left-radius: 0.5rem;
+        }
+
+        /* Son thead th için üst sað köþeyi yuvarla */
+        .table thead th:last-child {
+            border-top-right-radius: 0.5rem;
+        }
+
+    .table tbody + tbody {
+        border-top: 2px solid #dee2e6;
+    }
+
+/* Çift satýrlar için þeritli arka plan */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #fcfdfe; /* Neredeyse beyaz */
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: #f7f9fb; /* Biraz daha koyu gri */
+}
+
+/* Satýr üzerine gelindiðinde hover efekti */
+.table tbody tr:hover {
+    background-color: #eef8fc; /* Açýk turkuazýn daha soft bir tonu */
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* === Kart Stilleri === */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #ffffff; /* Beyaz kart arka planý */
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Hafif gri kenarlýk */
+    border-radius: 0.5rem; /* Yuvarlatýlmýþ köþeler */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Yumuþak gölge */
+    margin-bottom: 1.5rem; /* Kartlar arasý boþluk */
+}
+
+.card-header {
+    padding: 1rem 1.5rem;
+    margin-bottom: 0;
+    background-color: #fcfdfe; /* Çok hafif gri baþlýk arka planý */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* Ýnce alt çizgi */
+    font-weight: 600; /* Baþlýk metni kalýnlýðý */
+    color: #2c3e50; /* Koyu Lacivert baþlýk metni */
+    border-top-left-radius: calc(0.5rem - 1px);
+    border-top-right-radius: calc(0.5rem - 1px);
+}
+
+.card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 1.5rem;
+}
+
+/* === Alert/Mesaj Stilleri === */
+.alert {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem; /* Hafif yuvarlatýlmýþ köþeler */
+    font-weight: 500; /* Metin kalýnlýðý */
+}
+
+.alert-success {
+    color: #1a5e2f; /* Koyu yeþil metin */
+    background-color: #d1e7dd; /* Açýk yeþil arka plan */
+    border-color: #badbcc; /* Orta yeþil kenarlýk */
+}
+
+.alert-warning {
+    color: #856404; /* Koyu sarý metin */
+    background-color: #fff3cd; /* Açýk sarý arka plan */
+    border-color: #ffeeba; /* Orta sarý kenarlýk */
+}
+
+.alert-danger {
+    color: #721c24; /* Koyu kýrmýzý metin */
+    background-color: #f8d7da; /* Açýk kýrmýzý arka plan */
+    border-color: #f5c6cb; /* Orta kýrmýzý kenarlýk */
+}
+
+/* Ek Alanlar / Genel Düzenleme */
+.container-fluid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da; /* Orta gri kenarlýk */
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+    .form-control:focus {
+        color: #495057;
+        background-color: #fff;
+        border-color: #63d4e0; /* Açýk Turkuaz odaklanma rengi */
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem rgba(99, 212, 224, 0.25); /* Açýk Turkuaz gölge */
+    }
+
+/* Small adjustments for consistency */
+.display-4 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+/* === Aktif Navigasyon Link Stili === */
+/* Seçili olan ana menü linki için */
+.active-nav-link {
+    color: #2c3e50 !important; /* Koyu Lacivert - Seçili linkin metin rengi */
+    font-weight: 700 !important; /* Daha kalýn */
+    /* Ýsteðe baðlý: Hafif bir arka plan veya alt çizgi ekleyebiliriz */
+    /* border-bottom: 2px solid #63d4e0; */ /* Açýk Turkuaz alt çizgi */
+    /* padding-bottom: 0.25rem; */ /* Alt çizgi için boþluk */
+}
+
+/* === Aktif Yönetici Giriþ Butonu Stili === */
+/* Yönetici Giriþi butonu seçiliyken */
+.active-nav-button {
+    background-color: #63d4e0 !important; /* Açýk Turkuaz - Aktif butonun arka planý */
+    border-color: #63d4e0 !important;
+    color: #2c3e50 !important; /* Koyu Lacivert metin */
+    /* Ýsteðe baðlý: Biraz daha belirgin bir gölge */
+    box-shadow: 0 4px 8px rgba(99, 212, 224, 0.3) !important;
+}
+
+/* Mevcut buton hover durumlarý da hala çalýþacak */
+/* .btn-primary:hover ve diðerleri... */

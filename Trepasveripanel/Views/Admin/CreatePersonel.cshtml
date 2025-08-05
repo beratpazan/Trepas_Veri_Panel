@@ -1,0 +1,63 @@
+﻿@* Views/Admin/CreatePersonel.cshtml *@
+@model Trepasveripanel.Models.PersonelCreateEditViewModel
+
+@{
+    ViewData["Title"] = Model.PersonId > 0 ? "Personel Düzenle" : "Yeni Personel Ekle"; 
+}
+
+<div class="container mx-auto p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold text-indigo-700 mb-6">@ViewData["Title"]</h1>
+
+    <form asp-action="@(Model.PersonId > 0 ? "EditPersonel" : "CreatePersonel")" method="post" class="space-y-6">
+        <div asp-validation-summary="ModelOnly" class="text-red-600"></div>
+
+        @* Gizli PersonId alanı *@
+        @if (Model.PersonId > 0)
+        {
+            <input type="hidden" asp-for="PersonId" />
+        }
+
+        <div>
+            <label asp-for="Name" class="block text-sm font-medium text-gray-700">Ad Soyad</label>
+            <input asp-for="Name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+            <span asp-validation-for="Name" class="text-red-600 text-sm"></span>
+        </div>
+
+        <div>
+            <label asp-for="Extension" class="block text-sm font-medium text-gray-700">Dahili No</label>
+            <input asp-for="Extension" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+            <span asp-validation-for="Extension" class="text-red-600 text-sm"></span>
+        </div>
+
+        <div>
+            <label asp-for="DepartmentId" class="block text-sm font-medium text-gray-700">Departman</label>
+            <select asp-for="DepartmentId" asp-items="Model.Departmanlar" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="">Departman Seçiniz</option>
+            </select>
+            <span asp-validation-for="DepartmentId" class="text-red-600 text-sm"></span>
+        </div>
+
+        <div>
+            <label asp-for="LocationId" class="block text-sm font-medium text-gray-700">Konum</label>
+            <select asp-for="LocationId" asp-items="Model.Konumlar" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="">Konum Seçiniz</option>
+            </select>
+            <span asp-validation-for="LocationId" class="text-red-600 text-sm"></span>
+        </div>
+
+        <div class="flex items-center justify-end space-x-4">
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+                <i class="fas fa-save mr-2"></i>Kaydet
+            </button>
+            <a asp-action="Personel" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">
+                <i class="fas fa-arrow-alt-circle-left mr-2"></i>Listeye Geri Dön
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
